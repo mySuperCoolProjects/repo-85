@@ -1,0 +1,92 @@
+$svgW: 120px;
+$svgH: $svgW * 2;
+
+BODY {
+  overflow: hidden;
+  background-color: #000;
+  background-image: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.03) 1px,
+      rgba(0, 0, 0, 0) 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.03) 1px,
+      rgba(0, 0, 0, 0) 1px
+    );
+  background-size: 1em 1em;
+  background-position: center center;
+}
+
+svg {
+  width: $svgW;
+  height: $svgH;
+  overflow: visible;
+  // border: 1px solid red;
+}
+.svg--defs {
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.wrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: $svgH * 2;
+  height: $svgH * 2;
+  // border: 2px solid red;
+}
+
+.container {
+  width: $svgH * 2;
+  height: $svgH * 2;
+  animation: rotate 10s linear infinite;
+  transform-style: preserve-3d;
+}
+
+.petals {
+  position: absolute;
+  width: $svgH * 2;
+  height: $svgH * 2;
+  padding-left: 50%;
+  box-sizing: border-box;
+  transform-style: preserve-3d;
+
+  &--x {
+    transform: rotateX(90deg);
+  }
+  &--y {
+    transform: rotateY(90deg) rotateX(180deg);
+  }
+}
+
+.petal {
+  position: absolute;
+  transform-origin: bottom;
+  margin-left: -$svgW/2;
+
+  &:nth-child(1) {
+    transform: rotateZ(72deg) rotateY(45deg);
+  }
+  &:nth-child(2) {
+    transform: rotateZ(144deg) rotateY(45deg);
+  }
+  &:nth-child(3) {
+    transform: rotateZ(216deg) rotateY(45deg);
+  }
+  &:nth-child(4) {
+    transform: rotateZ(288deg) rotateY(45deg);
+  }
+  &:nth-child(5) {
+    transform: rotateY(45deg);
+  }
+}
+
+@keyframes rotate {
+  100% {
+    transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg);
+  }
+}
